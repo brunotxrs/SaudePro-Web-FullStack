@@ -34,3 +34,7 @@ build/
 
 ### properties ###
 config/db.properties
+
+
+### env ###
+padlock.env
