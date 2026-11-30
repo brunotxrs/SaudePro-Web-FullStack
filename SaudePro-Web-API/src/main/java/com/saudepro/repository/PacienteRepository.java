@@ -13,4 +13,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface PacienteRepository extends JpaRepository<PacienteEntity, UUID>{
     
+    boolean existsByCpf(String cpf);
+
+    boolean existsByLogin(String login);
 }

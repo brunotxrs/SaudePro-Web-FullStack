@@ -12,4 +12,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface MedicoRepository extends JpaRepository<MedicoEntity, UUID>{
+    
+    boolean existsByCrm(String crm);
 }

@@ -10,6 +10,6 @@ import org.springframework.stereotype.Repository;
  * @author bruno-teixeira
  */
 @Repository
-public interface DiposnibilidadeRepository extends JpaRepository<DisponibilidadeEntity, UUID>{
+public interface DisponibilidadeRepository extends JpaRepository<DisponibilidadeEntity, UUID>{
     
 }
