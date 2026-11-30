@@ -44,4 +44,18 @@ public class GlobalExceptionHandler {
 	
     }
     
+    // Exeção: (400)
+    @ExceptionHandler(BusinessException.class)
+    public ProblemDetail handleBusinessException(BusinessException ex){
+	ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+		HttpStatus.BAD_REQUEST, ex.getMessage()
+	);
+	
+	problemDetail.setTitle("Regra de Negócio Violada");
+	problemDetail.setProperty("timestamp", Instant.now());
+	
+	return problemDetail;
+	
+    }
+    
 }
