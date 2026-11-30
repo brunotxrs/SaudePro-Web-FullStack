@@ -63,6 +63,9 @@ public class PacienteEntity {
     @Column(nullable = false)
     private Sexo sexo;
     
+    @Column(nullable = false, unique = true, length = 100)
+    private String login;
+    
     @Column(nullable = false)
     private String senha;
     
