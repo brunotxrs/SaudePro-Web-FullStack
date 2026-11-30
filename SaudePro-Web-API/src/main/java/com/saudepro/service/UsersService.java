@@ -44,10 +44,6 @@ public class UsersService {
 	
 	UsersEntity usersEntity = new UsersEntity();
 	
-	if(repository.existsByLogin(urdto.login()) && !usersEntity.getLogin().equals(urdto.login())){
-	    throw new ElementAlreadyExistsException("Este login já está em uso por outro usuário!");
-	}
-	
 	usersEntity.setNome(urdto.nome());
 	usersEntity.setSobreNome(urdto.sobreNome());
 	usersEntity.setLogin(urdto.login());
@@ -98,6 +94,7 @@ public class UsersService {
 	return new UsersResponseDTO(entity);
     }
     
+    // Deletando o usuario pelo id
     @Transactional
     public UsersResponseDTO deleteUserById(UUID id){
 	UsersEntity entity = repository.findById(id)
